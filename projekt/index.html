@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+<meta charset="UTF-8">
+<title>Anti-Scam Reflection - Realistyczny Telefon</title>
+
+<style>
+/* Tło strony poza telefonem */
+body {
+    background: #e2e8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* REALISTYCZNA RAMKA TELEFONU */
+.phone {
+    position: relative;
+    width: 380px;
+    height: 780px;
+    background: #111;
+    border: 12px solid #222;
+    border-radius: 54px;
+    box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* "WYSPA" (Notch / Dynamic Island) */
+.dynamic-island {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 25px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 10;
+}
+
+.dynamic-island::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 4px;
+    background: #333;
+    border-radius: 10px;
+}
+
+/* EKRAN APLIKACJI */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f8fafc;
+    border-radius: 40px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    color: #0f172a;
+    padding: 50px 0 20px 0; 
+}
+
+.screen::-webkit-scrollbar { display: none; }
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 10px 18px 5px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* SALDO */
+.balance {
+    text-align: center;
+    padding: 10px 20px 20px;
+    background: #ffffff;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.balance-title { font-size: 12px; color: #64748b; margin-bottom: 3px; }
+.balance-amount { font-size: 28px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+
+/* LOGO SEKCJA */
+.logo-section {
+    text-align: center;
+    padding: 15px 20px 0;
+}
+.logo-section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+}
+
+/* SMART RING SEKCJA */
+.ring-container {
+    background: #fff5f5 !important;
+    border: 1px solid #feb2b2 !important;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 18px;
+}
+
+.ring-layout { display: flex; align-items: center; gap: 15px; }
+.ring-visual { position: relative; flex: 0 0 90px; }
+.ring-image { width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+
+.status-dot {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    width: 10px;
+    height: 10px;
+    background: #10b981;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    animation: blink 1s infinite;
+}
+
+.ring-data { flex: 1; }
+.device-info { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.device-name { font-size: 10px; font-weight: 800; color: #475569; }
+.live-tag { font-size: 8px; background: #ef4444; color: white; padding: 1px 4px; border-radius: 3px; font-weight: 900; }
+
+.metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.metric { background: white; padding: 6px; border-radius: 8px; border: 1px solid #fee2e2; }
+.m-label { display: block; font-size: 8px; color: #64748b; font-weight: 600; }
+.m-value { font-size: 15px; font-weight: 800; color: #1e293b; }
+
+.stress-bar { height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+.stress-fill { height: 100%; background: linear-gradient(90deg, #fbbf24, #ef4444); animation: stressGrow 2s ease-out; }
+.stress-text { font-size: 9px; color: #b91c1c; font-weight: 700; }
+
+/* KARTY OSTRZEŻEŃ */
+.card {
+    background: #ffffff;
+    margin: 15px;
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 0 8px 12px -3px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    color: #b91c1c;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.card-header span { margin-right: 6px; font-size: 16px; }
+
+.transaction-amount {
+    text-align: center;
+    padding-bottom: 15px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.tx-label { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; }
+.tx-value { font-size: 26px; font-weight: 800; color: #ef4444; margin-top: 4px; }
+
+.timer { font-size: 34px; font-weight: 800; text-align: center; color: #ea580c; margin: 8px 0; font-variant-numeric: tabular-nums; }
+
+.questions-title { font-size: 12px; color: #64748b; font-weight: 600; margin-top: 12px; margin-bottom: 4px; }
+ul { padding-left: 0; list-style: none; margin: 0 0 15px 0; }
+li { background: #f8fafc; margin-bottom: 6px; padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 500; color: #334155; display: flex; align-items: center; }
+li::before { content: "🤔"; margin-right: 8px; font-size: 14px; }
+
+/* PRZYCISKI */
+button { width: 100%; padding: 14px; margin-top: 8px; border: none; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+.green { background: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25); }
+.red-outline { background: transparent; color: #ef4444; border: 2px solid #fee2e2; margin-top: 10px; }
+.tool-btn { background: #f1f5f9; color: #334155; text-align: left; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; font-weight: 600; }
+button:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+
+/* ANIMACJE */
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+@keyframes stressGrow { from { width: 0; } to { width: 85%; } }
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="dynamic-island"></div>
+    
+    <div class="screen">
+        
+        <div class="header">Bezpieczeństwo</div>
+
+        <div class="balance">
+            <div class="balance-title">Twoje saldo</div>
+            <div class="balance-amount">12 480 zł</div>
+        </div>
+
+        <div class="logo-section">
+            <img src="logo.png" alt="Anty-Scam Reflection Logo">
+        </div>
+
+        <div class="ring-container">
+            <div class="ring-layout">
+                <div class="ring-visual">
+                    <img src="ring.png" alt="Smart Ring" class="ring-image">
+                    <div class="status-dot"></div>
+                </div>
+
+                <div class="ring-data">
+                    <div class="device-info">
+                        <span class="device-name">Smart Ring V2</span>
+                        <span class="live-tag">LIVE</span>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="m-label">Tętno (BPM)</span>
+                            <span class="m-value" id="bpmValue">114</span>
+                        </div>
+                        <div class="metric">
+                            <span class="m-label">HRV (Stres)</span>
+                            <span class="m-value" id="hrvValue">22 ms</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stress-indicator">
+                        <div class="stress-bar">
+                            <div class="stress-fill" style="width: 85%;"></div>
+                        </div>
+                        <span class="stress-text">ANALIZA: DZIAŁANIE POD PRESJĄ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span>⚠️</span> Przelew wstrzymany
+            </div>
+
+            <div class="transaction-amount">
+                <div class="tx-label">Kwota operacji</div>
+                <div class="tx-value">- 11 500,00 zł</div>
+            </div>
+
+            <div class="timer" id="timer">15:00</div>
+
+            <div class="questions-title">Dla Twojego bezpieczeństwa, przemyśl:</div>
+            <ul>
+                <li>Znasz osobiście odbiorcę?</li>
+                <li>Czy ktoś wywiera na Ciebie presję?</li>
+                <li>To nie jest podejrzana "okazja"?</li>
+            </ul>
+
+            <button id="continueBtn" class="green" disabled>Kontynuuj</button>
+            <button class="red-outline" onclick="cancelTransaction()">Anuluj</button>
+        </div>
+
+        <div class="card" style="margin-top: 0;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 8px; text-transform: uppercase;">Wsparcie decyzji</div>
+            <button class="tool-btn" onclick="checkScam()">Sprawdź w bazie scamów <span>🔍</span></button>
+            <button class="tool-btn" onclick="callTrusted()">Zadzwoń do zaufanej osoby <span>📞</span></button>
+            <button class="tool-btn" onclick="reportScam()">Zgłoś próbę oszustwa <span>🛡️</span></button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let time = 900;
+const timerDisplay = document.getElementById("timer");
+const continueBtn = document.getElementById("continueBtn");
+
+// Odliczanie czasu
+function updateTimer() {
+    let m = Math.floor(time / 60);
+    let s = time % 60;
+    timerDisplay.innerHTML = `${m}:${s < 10 ? '0' + s : s}`;
+
+    if (time > 0) {
+        time--;
+    } else {
+        continueBtn.disabled = false;
+        timerDisplay.innerHTML = "Weryfikacja gotowa";
+        timerDisplay.style.color = "#10b981";
+        clearInterval(timerLoop);
+    }
+}
+let timerLoop = setInterval(updateTimer, 1000);
+
+// Symulacja danych z pierścienia (tętno i HRV)
+setInterval(() => {
+    const bpm = Math.floor(Math.random() * (122 - 110) + 110);
+    const hrv = Math.floor(Math.random() * (26 - 19) + 19);
+    document.getElementById("bpmValue").innerText = bpm;
+    document.getElementById("hrvValue").innerText = hrv + " ms";
+}, 2000);
+
+// Funkcje przycisków
+function cancelTransaction() {
+    alert("Transakcja została pomyślnie anulowana. Twoje środki są bezpieczne.");
+}
+
+function checkScam() {
+    let risk = Math.random();
+    if(risk > 0.6) alert("🚨 OSTRZEŻENIE! Ten numer konta figuruje w naszej bazie jako powiązany z oszustwem.");
+    else alert("✅ Brak negatywnych zgłoszeń dla tego konta. Nadal zachowaj ostrożność.");
+}
+
+function callTrusted() { alert("📞 Nawiązywanie połączenia z Twoim zaufanym kontaktem..."); }
+function reportScam() { alert("📩 Zgłoszenie przyjęte. Dziękujemy za Twoją czujność!"); }
+</script>
+
+</body>
+</html>
